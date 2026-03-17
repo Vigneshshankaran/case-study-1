@@ -1,0 +1,348 @@
+/* 
+  Meridian Insights — Premium Webflow Design System
+  Inspired by Stripe, Ramp, and Mercury.
+  Glassmorphism, High Contrast, and Micro-animations.
+*/
+
+:root {
+  /* Core Palette */
+  --color-brand: #5f46ff; /* Meridian Cobalt */
+  --color-brand-alt: #4e38e6;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748b;
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f8fafc;
+  --color-border: rgba(15, 23, 42, 0.08);
+  
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-blur: 12px;
+  
+  /* Layout */
+  --container-max: 1200px;
+  --nav-height: 72px;
+  --radius-xl: 16px;
+  --radius-lg: 12px;
+  --radius-md: 8px;
+  
+  /* Transitions */
+  --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Base Reset */
+*, *::after, *::before {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--color-text-primary);
+  background: var(--color-bg-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 1. PRESTIGE NAVBAR                                                         */
+/* -------------------------------------------------------------------------- */
+
+.navbar_component {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  z-index: 1000;
+  transition: all var(--transition-smooth);
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid transparent;
+}
+
+.navbar_component.is-scrolled {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border-bottom-color: var(--color-border);
+  height: 64px;
+}
+
+.navbar_container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar_logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.navbar_logo img {
+  height: 28px;
+  margin-right: 8px;
+}
+
+.navbar_menu {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 991px) {
+  .navbar_menu { display: none; } /* Simplified for desktop first */
+}
+
+.navbar_link {
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  transition: color var(--transition-fast);
+  position: relative;
+  padding: 4px 0;
+}
+
+.navbar_link:hover {
+  color: var(--color-text-primary);
+}
+
+.navbar_link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--color-brand);
+  transition: width var(--transition-fast);
+}
+
+.navbar_link:hover::after {
+  width: 100%;
+}
+
+.navbar_actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.button_secondary {
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+}
+
+.button_secondary:hover {
+  color: var(--color-text-primary);
+  background: var(--color-bg-secondary);
+}
+
+.button_primary {
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--color-brand);
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 12px rgba(95, 70, 255, 0.25);
+  transition: all var(--transition-fast);
+  border: 1px solid var(--color-brand);
+}
+
+.button_primary:hover {
+  background: var(--color-brand-alt);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(95, 70, 255, 0.35);
+}
+
+/* -------------------------------------------------------------------------- */
+/* 2. MINIMALIST EDITORIAL FOOTER                                              */
+/* -------------------------------------------------------------------------- */
+
+.footer_component {
+  background: var(--color-bg-secondary);
+  padding: 80px 0 48px;
+  border-top: 1px solid var(--color-border);
+  margin-top: 100px;
+}
+
+.footer_container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.footer_top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 64px;
+  margin-bottom: 64px;
+}
+
+@media (max-width: 767px) {
+  .footer_top { grid-template-columns: 1fr; gap: 48px; }
+}
+
+.footer_info {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.footer_logo {
+  height: 32px;
+  width: fit-content;
+}
+
+.footer_description {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  max-width: 320px;
+}
+
+.footer_column_title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-primary);
+  margin-bottom: 20px;
+}
+
+.footer_list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer_link {
+  text-decoration: none;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  transition: color var(--transition-fast);
+}
+
+.footer_link:hover {
+  color: var(--color-brand);
+}
+
+.footer_newsletter {
+  margin-top: 24px;
+}
+
+.newsletter_form {
+  display: flex;
+  gap: 8px;
+  max-width: 400px;
+}
+
+.input_field {
+  flex: 1;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  font-size: 14px;
+  outline: none;
+  transition: border var(--transition-fast);
+}
+
+.input_field:focus {
+  border-color: var(--color-brand);
+}
+
+.button_minimal {
+  background: var(--color-text-primary);
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity var(--transition-fast);
+}
+
+.button_minimal:hover {
+  opacity: 0.9;
+}
+
+.footer_bottom {
+  padding-top: 32px;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@media (max-width: 580px) {
+  .footer_bottom { flex-direction: column; gap: 20px; align-items: flex-start; }
+}
+
+.footer_copyright {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.footer_socials {
+  display: flex;
+  gap: 16px;
+}
+
+.social_link {
+  color: var(--color-text-muted);
+  transition: color var(--transition-fast);
+}
+
+.social_link:hover {
+  color: var(--color-text-primary);
+}
+
+.social_link svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Dynamic Micro-animations (Keyframes)                                       */
+/* -------------------------------------------------------------------------- */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate_fade_in {
+  animation: fadeIn 0.6s var(--transition-smooth) forwards;
+}
+
+.delay_1 { animation-delay: 0.1s; }
+.delay_2 { animation-delay: 0.2s; }
+.delay_3 { animation-delay: 0.3s; }
